@@ -18,7 +18,7 @@ const LOCAL_FALLBACK: DatabaseContent = {
     title: "Intelligent Systems. Meaningful Automation.",
     subtitle: "I am Mohamed Tarek, an AI & Automation Engineer dedicated to building high-performance machine learning pipelines, resilient backend APIs, and self-healing automated workflows.",
     availableForWork: true,
-    portraitUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=600&auto=format&fit=crop",
+    portraitUrl: "/images/Mohamed_tarek_right_portrait.jpeg",
     ctaText: "Work With Me",
     secondaryCtaText: "View My Projects"
   },
