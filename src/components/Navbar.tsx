@@ -1,22 +1,17 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Sun, Moon, Briefcase, ChevronRight, Terminal } from "lucide-react";
-import { SettingsContent } from "../types";
+import { Menu, X, Sun, Moon } from "lucide-react";
+import { NavLink } from "react-router-dom";
 
 interface NavbarProps {
-  activeTab: string;
-  setActiveTab: (tab: string) => void;
   availableForWork: boolean;
-  socialLinks?: SettingsContent["socialLinks"];
   darkMode: boolean;
   setDarkMode: (dark: boolean) => void;
 }
 
 export default function Navbar({
-  activeTab,
-  setActiveTab,
   availableForWork,
   darkMode,
-  setDarkMode
+  setDarkMode,
 }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -30,19 +25,15 @@ export default function Navbar({
   }, []);
 
   const navItems = [
-    { id: "home", label: "Home" },
-    { id: "projects", label: "Projects" },
-    { id: "services", label: "Services" },
-    { id: "knowledge", label: "Knowledge" },
-    { id: "research", label: "Research" },
-    { id: "admin", label: "Dashboard", badge: "Admin" }
-  ];
+  { path: "/", label: "Home" },
+  { path: "/about", label: "About" },
+  { path: "/projects", label: "Projects" },
+  { path: "/services", label: "Services" },
+  { path: "/knowledge", label: "Knowledge" },
+  { path: "/contact", label: "Contact" },
+  { path: "/research", label: "Research" },
+];
 
-  const handleNavClick = (tabId: string) => {
-    setActiveTab(tabId);
-    setMobileMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
 
   return (
     <nav
@@ -55,9 +46,10 @@ export default function Navbar({
     >
       <div className="max-w-7xl mx-auto px-6 h-20 md:h-24 flex items-center justify-between">
         {/* Logo / Brand */}
-        <button
-          id="nav-logo"
-          onClick={() => handleNavClick("home")}
+        <NavLink
+            id="nav-logo"
+            to="/"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           className="flex items-center gap-3.5 group font-display font-bold text-lg text-slate-900 dark:text-white"
         >
           <div className="h-8.5 w-8.5 rounded-lg bg-[#0A0A0A] dark:bg-white flex items-center justify-center transition-transform group-hover:scale-105 shadow-md">
@@ -69,32 +61,31 @@ export default function Navbar({
               AI & AUTOMATION
             </span>
           </div>
-        </button>
+        </NavLink>
 
         {/* Desktop Navigation */}
         <div className="hidden md:flex items-center gap-6">
           <div className="flex items-center gap-1.5">
             {navItems.map((item) => (
-              <button
-                id={`nav-item-${item.id}`}
-                key={item.id}
-                onClick={() => handleNavClick(item.id)}
-                className={`px-4 py-2 rounded-full text-sm font-semibold transition-all ${
-                  activeTab === item.id
-                    ? "text-[#0A0A0A] dark:text-white bg-slate-100 dark:bg-zinc-800"
-                    : "text-slate-500 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400"
-                }`}
-              >
-                <span className="flex items-center gap-1.5">
+                <NavLink
+                  key={item.path}
+                  to={item.path}
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }}
+                  className={({ isActive }) =>
+                    `px-4 py-2 rounded-full text-sm font-semibold transition-all ${
+                      isActive
+                        ? "text-[#0A0A0A] dark:text-white bg-slate-100 dark:bg-zinc-800"
+                        : "text-slate-500 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400"
+                    }`
+                  }
+                >
                   {item.label}
-                  {item.badge && (
-                    <span className="text-[9px] tracking-widest font-mono bg-blue-100 text-blue-600 dark:bg-blue-900/40 dark:text-blue-400 px-1.5 py-0.2 rounded-full font-bold uppercase">
-                      {item.badge}
-                    </span>
-                  )}
-                </span>
-              </button>
-            ))}
+                </NavLink>
+              ))}
+               
           </div>
 
           <div className="h-4 w-px bg-slate-200 dark:bg-zinc-800" />
@@ -121,26 +112,24 @@ export default function Navbar({
               {darkMode ? <Sun className="h-4.5 w-4.5" /> : <Moon className="h-4.5 w-4.5" />}
             </button>
 
-            <button
-              id="nav-cta"
-              onClick={() => handleNavClick("home")}
-              className="px-5 py-2.5 bg-blue-600 text-white dark:bg-blue-500 dark:text-white rounded-full text-[14px] font-semibold hover:bg-blue-700 dark:hover:bg-blue-600 shadow-lg shadow-blue-100 dark:shadow-none transition-all hover:scale-102"
+            <NavLink
+              to="/contact"
+              className="px-5 py-2.5 bg-blue-600 text-white dark:bg-blue-500 rounded-full text-sm font-semibold hover:bg-blue-700 dark:hover:bg-blue-600 transition-all"
             >
               Consultation
-            </button>
+            </NavLink>
           </div>
         </div>
 
         {/* Mobile Controls */}
         <div className="flex items-center gap-2 md:hidden">
           <button
-            id="theme-toggle-mobile"
-            onClick={() => setDarkMode(!darkMode)}
-            className="p-2 rounded-full border border-slate-200 dark:border-zinc-800 text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white transition-all"
-            aria-label="Toggle theme"
-          >
-            {darkMode ? <Sun className="h-4.5 w-4.5" /> : <Moon className="h-4.5 w-4.5" />}
-          </button>
+  id="theme-toggle-mobile"
+  onClick={() => setDarkMode(!darkMode)}
+  className="p-2 rounded-full border border-slate-200 dark:border-zinc-800 text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white transition-all"
+>
+    {darkMode ? <Sun className="h-5 w-5"/> : <Moon className="h-5 w-5"/>}
+</button>
 
           <button
             id="mobile-menu-toggle"
@@ -161,25 +150,23 @@ export default function Navbar({
         >
           <div className="flex flex-col gap-2">
             {navItems.map((item) => (
-              <button
-                id={`mobile-nav-item-${item.id}`}
-                key={item.id}
-                onClick={() => handleNavClick(item.id)}
-                className={`w-full text-left px-4 py-3 rounded-xl text-base font-medium transition-all ${
-                  activeTab === item.id
-                    ? "text-slate-900 dark:text-white bg-slate-100 dark:bg-zinc-800"
-                    : "text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
-                }`}
+              <NavLink
+                key={item.path}
+                to={item.path}
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+                className={({ isActive }) =>
+                  `block px-4 py-3 rounded-xl text-base font-medium transition-all ${
+                    isActive
+                      ? "bg-slate-100 dark:bg-zinc-800 text-slate-900 dark:text-white"
+                      : "text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
+                  }`
+                }
               >
-                <span className="flex items-center justify-between">
-                  {item.label}
-                  {item.badge ? (
-                    <span className="text-[10px] tracking-wide font-mono bg-blue-100 text-blue-600 dark:bg-blue-900/40 dark:text-blue-400 px-2 py-0.5 rounded font-semibold">
-                      {item.badge}
-                    </span>
-                  ) : null}
-                </span>
-              </button>
+                {item.label}
+              </NavLink>
             ))}
           </div>
 

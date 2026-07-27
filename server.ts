@@ -5,6 +5,7 @@ import { fileURLToPath } from "url";
 import { createServer as createViteServer } from "vite";
 import { GoogleGenAI } from "@google/genai";
 import dotenv from "dotenv";
+import crypto from "crypto";
 
 dotenv.config();
 
@@ -62,12 +63,11 @@ function writeDatabase(data: any) {
 // Ensure database file is initialized
 readDatabase();
 
-// Authentication middleware (Simple and robust token verification for Admin Panel)
-const ADMIN_PASSWORD = "mohamed_secret_2026"; // Secure custom password for dashboard
-
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
+const ADMIN_TOKEN = process.env.ADMIN_TOKEN;
 function adminAuth(req: express.Request, res: express.Response, next: express.NextFunction) {
   const authHeader = req.headers.authorization;
-  if (authHeader && authHeader === `Bearer ${ADMIN_PASSWORD}`) {
+  if (authHeader && authHeader === `Bearer ${ADMIN_TOKEN}`) {
     next();
   } else {
     res.status(401).json({ error: "Unauthorized access" });
@@ -79,17 +79,48 @@ function adminAuth(req: express.Request, res: express.Response, next: express.Ne
 // Login route
 app.post("/api/auth/login", (req, res) => {
   const { password } = req.body;
+
   if (password === ADMIN_PASSWORD) {
-    res.json({ token: ADMIN_PASSWORD, success: true });
-  } else {
-    res.status(401).json({ error: "Invalid admin password" });
+    return res.json({
+      success: true,
+      token: ADMIN_TOKEN ,
+    });
   }
+
+  return res.status(401).json({
+    success: false,
+    error: "Invalid password",
+  });
 });
 
-// Fetch full data
-app.get("/api/data", (req, res) => {
+// Fetch full data for admin
+app.get("/api/data", adminAuth, (req, res) => {
   const db = readDatabase();
   res.json(db);
+});
+// Fetch needed data for user
+app.get("/api/public-data", (req, res) => {
+  const db = readDatabase();
+  res.json({
+    hero: db.hero,
+    about: db.about,
+    expertise: db.expertise,
+    projects: db.projects,
+    services: db.services,
+    knowledge: db.knowledge,
+    research: db.research,
+    certificates: db.certificates,
+
+    settings: {
+  socialLinks: db.settings?.socialLinks ?? {
+    linkedin: "",
+    github: "",
+    facebook: "",
+    whatsapp: "",
+    email: "",
+  },
+},
+  });
 });
 
 // Update full data
@@ -107,42 +138,76 @@ app.post("/api/data", adminAuth, (req, res) => {
   }
 });
 
-// Save contact message (public route)
 app.post("/api/messages", (req, res) => {
   const { name, email, company, subject, message } = req.body;
-  if (!name || !email || !message) {
-    res.status(400).json({ error: "Name, email and message fields are required" });
-    return;
+
+  // Required fields
+  if (!name?.trim() || !email?.trim() || !message?.trim()) {
+    return res.status(400).json({
+      success: false,
+      error: "Name, email and message are required.",
+    });
   }
+
+  // Email validation
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!emailRegex.test(email.trim())) {
+    return res.status(400).json({
+      success: false,
+      error: "Invalid email address.",
+    });
+  }
+
+  // Length validation
+  if (name.trim().length > 100)
+    return res.status(400).json({ success: false, error: "Name is too long." });
+
+  if (subject?.trim().length > 200)
+    return res.status(400).json({ success: false, error: "Subject is too long." });
+
+  if (message.trim().length > 3000)
+    return res.status(400).json({ success: false, error: "Message is too long." });
 
   const db = readDatabase();
-  const messages = db.messages || [];
-  
+
   const newMessage = {
-    id: `msg-${Date.now()}`,
-    name,
-    email,
-    company: company || "",
-    subject: subject || "No Subject",
-    message,
+    id: crypto.randomUUID(),
+    name: name.trim(),
+    email: email.trim().toLowerCase(),
+    company: company?.trim() || "",
+    subject: subject?.trim() || "No Subject",
+    message: message.trim(),
     timestamp: new Date().toISOString(),
-    status: "unread"
+    status: "unread",
   };
 
-  messages.push(newMessage);
-  db.messages = messages;
-  
-  const success = writeDatabase(db);
-  if (success) {
-    res.json({ success: true, message: "Message submitted successfully", id: newMessage.id });
-  } else {
-    res.status(500).json({ error: "Could not save message" });
+  db.messages = [...(db.messages || []), newMessage];
+
+  if (!writeDatabase(db)) {
+    return res.status(500).json({
+      success: false,
+      error: "Could not save message.",
+    });
   }
+
+  return res.status(201).json({
+  success: true,
+  message: "Message submitted successfully.",
+  id: newMessage.id,
+});
 });
 
 // Get contact messages
 app.get("/api/messages", adminAuth, (req, res) => {
   const db = readDatabase();
+  const messages = (db.messages || []).sort(
+  (a: any, b: any) =>
+    new Date(b.timestamp).getTime() -
+    new Date(a.timestamp).getTime()
+  );
+
+  res.json(messages);
   res.json(db.messages || []);
 });
 

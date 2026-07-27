@@ -11,33 +11,83 @@
     "storyText": "My journey began with a simple curiosity: how can we make software not just execute commands, but think, adapt, and learn? Over the past several years, I have specialized in the intersection of Artificial Intelligence and Backend Engineering, designing robust architectures that bridge the gap between complex research models and high-availability production environments. My approach is defined by precision, meticulous design, and an unwavering commitment to helping others succeed.",
     "missionText": "To demystify artificial intelligence and build automation systems that treat human attention as a sacred, non-renewable resource—freeing developers and creators to focus on high-impact problem-solving.",
     "values": [
-      { "title": "Trust & Transparency", "description": "No marketing fluff or exaggerated claims. I show proof, provide clean metrics, and design systems with deterministic fail-safes." },
-      { "title": "Continuous Growth", "description": "The AI landscape shifts weekly. I commit multiple hours daily to deep-diving research papers, source code, and developer tools." },
-      { "title": "Educational Stewardship", "description": "Knowledge is multiplied when shared. I dedicate time to mentoring, hosting technical workshops, and writing deep-dive manuals." }
+      {
+        "title": "Trust & Transparency",
+        "description": "No marketing fluff or exaggerated claims. I show proof, provide clean metrics, and design systems with deterministic fail-safes."
+      },
+      {
+        "title": "Continuous Growth",
+        "description": "The AI landscape shifts weekly. I commit multiple hours daily to deep-diving research papers, source code, and developer tools."
+      },
+      {
+        "title": "Educational Stewardship",
+        "description": "Knowledge is multiplied when shared. I dedicate time to mentoring, hosting technical workshops, and writing deep-dive manuals."
+      }
     ],
     "timeline": [
-      { "year": "2026", "title": "Lead AI & Automation Architect", "description": "Designing full-scale multi-agent orchestrations and time-series forecasting models for logistics and fintech enterprises." },
-      { "year": "2025", "title": "Technical Consultant & Educator", "description": "Conducted 12+ private workshops on PyTorch optimization and micro-service backends for startup teams worldwide." },
-      { "year": "2024", "title": "Senior Backend Developer", "description": "Built resilient distributed systems and API gateways handling millions of requests daily, optimized for low latency." },
-      { "year": "2022", "title": "AI Research Associate", "description": "Developed localized object detection algorithms and fine-tuned tiny vision models for low-power edge devices." }
+      {
+        "year": "2026",
+        "title": "Lead AI & Automation Architect",
+        "description": "Designing full-scale multi-agent orchestrations and time-series forecasting models for logistics and fintech enterprises."
+      },
+      {
+        "year": "2025",
+        "title": "Technical Consultant & Educator",
+        "description": "Conducted 12+ private workshops on PyTorch optimization and micro-service backends for startup teams worldwide."
+      },
+      {
+        "year": "2024",
+        "title": "Senior Backend Developer",
+        "description": "Built resilient distributed systems and API gateways handling millions of requests daily, optimized for low latency."
+      },
+      {
+        "year": "2022",
+        "title": "AI Research Associate",
+        "description": "Developed localized object detection algorithms and fine-tuned tiny vision models for low-power edge devices."
+      }
     ]
   },
   "expertise": [
     {
       "category": "Artificial Intelligence",
-      "items": ["Deep Learning", "Computer Vision (YOLO, ResNet)", "Natural Language Processing", "Large Language Models", "Agentic Frameworks (LangChain, CrewAI)"]
+      "items": [
+        "Deep Learning",
+        "Computer Vision (YOLO, ResNet)",
+        "Natural Language Processing",
+        "Large Language Models",
+        "Agentic Frameworks (LangChain, CrewAI)"
+      ]
     },
     {
       "category": "Backend & Cloud",
-      "items": ["Python (FastAPI, Flask)", "Node.js (Express)", "PostgreSQL", "Redis Caching", "Docker Containerization", "AWS / GCP Deployment"]
+      "items": [
+        "Python (FastAPI, Flask)",
+        "Node.js (Express)",
+        "PostgreSQL",
+        "Redis Caching",
+        "Docker Containerization",
+        "AWS / GCP Deployment"
+      ]
     },
     {
       "category": "System Design",
-      "items": ["Microservices Architecture", "Event-Driven Systems", "RESTful & WebSockets APIs", "LSM-Tree Database Design", "Performance Optimization"]
+      "items": [
+        "Microservices Architecture",
+        "Event-Driven Systems",
+        "RESTful & WebSockets APIs",
+        "LSM-Tree Database Design",
+        "Performance Optimization"
+      ]
     },
     {
       "category": "Professional Strengths",
-      "items": ["Technical Teaching", "Architecture Review", "Agile Methodologies", "Open Source Contribution", "Client Consultation"]
+      "items": [
+        "Technical Teaching",
+        "Architecture Review",
+        "Agile Methodologies",
+        "Open Source Contribution",
+        "Client Consultation"
+      ]
     }
   ],
   "projects": [
@@ -49,7 +99,15 @@
       "problem": "Traditional surveillance relies heavily on constant human monitoring, leading to delayed responses, high fatigue rates, and overlooked safety hazards in bustling industrial environments.",
       "solution": "Built a multi-camera deep learning stream processor that detects hazard conditions (e.g., unauthorized zone entries, spills, missing personal protective equipment) with under 150ms of end-to-end edge inference latency.",
       "architecture": "Features a specialized custom YOLOv8 model optimized through TensorRT, running inside Docker containers. Stream frames are ingested via RTSP and processed concurrently using Python multiprocessing before dispatching WebSocket alerts.",
-      "techStack": ["Python", "PyTorch", "TensorRT", "FastAPI", "WebSockets", "Docker", "React"],
+      "techStack": [
+        "Python",
+        "PyTorch",
+        "TensorRT",
+        "FastAPI",
+        "WebSockets",
+        "Docker",
+        "React"
+      ],
       "imageUrl": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=800&auto=format&fit=crop",
       "githubUrl": "https://github.com/mohamed-tarek/deep-sentry",
       "demoUrl": "https://demo.deepsentry.ai",
@@ -65,7 +123,15 @@
       "problem": "Static automated workflows fail when encountered with unstructured textual data, requiring manual human copy-pasting, parsing, and context-switching.",
       "solution": "Developed a conversational orchestrator where autonomous LLM agents (Research Agent, Synthesizer Agent, Jira Manager) collaborate using vector memories to accomplish composite multi-step office tasks.",
       "architecture": "Implemented a stateful directed-acyclic-graph (DAG) agent framework using Python. It stores project context inside vector indices (PGVector) and manages agent conversations via a custom message broker.",
-      "techStack": ["Python", "LangChain", "FastAPI", "PostgreSQL", "PGVector", "Redis", "React"],
+      "techStack": [
+        "Python",
+        "LangChain",
+        "FastAPI",
+        "PostgreSQL",
+        "PGVector",
+        "Redis",
+        "React"
+      ],
       "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop",
       "githubUrl": "https://github.com/mohamed-tarek/workflow-genie",
       "demoUrl": "https://demo.workflowgenie.ai",
@@ -81,7 +147,15 @@
       "problem": "Relational databases fail to keep up with intensive write operations from thousands of streaming IoT sensors, causing write-locks and bottlenecking systems.",
       "solution": "Designed and built an LSM-Tree based append-only ingestion engine with custom Rust streaming bindings that aggregates, processes, and writes sensor data in microsecond batches.",
       "architecture": "An Express-driven API proxy handles OAuth verification and rate-limiting. A fast Python/Rust native daemon ingests telemetry streams directly into a memory buffer (WAL) before flushing to compacted SSTables.",
-      "techStack": ["Express", "Node.js", "Python", "Rust", "Redis", "TimescaleDB", "Docker"],
+      "techStack": [
+        "Express",
+        "Node.js",
+        "Python",
+        "Rust",
+        "Redis",
+        "TimescaleDB",
+        "Docker"
+      ],
       "imageUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop",
       "githubUrl": "https://github.com/mohamed-tarek/chronos-db",
       "demoUrl": "https://demo.chronosdb.io",
@@ -144,7 +218,11 @@
       "date": "May 12, 2026",
       "summary": "Multi-agent frameworks sound magical, but they often fail silently or enter expensive infinite feedback loops. Here is a practical engineering guide to adding stateful constraints and hard boundaries to your LLM pipelines.",
       "coverUrl": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=600&auto=format&fit=crop",
-      "tags": ["AI Agents", "LangChain", "Production Systems"],
+      "tags": [
+        "AI Agents",
+        "LangChain",
+        "Production Systems"
+      ],
       "content": "### Introduction\n\nMulti-agent systems represent a massive paradigm shift in software engineering. Rather than writing procedural, rule-based logic, we define goals, describe capabilities, and let intelligent agents orchestrate the steps. However, moving agents from a local sandbox to production reveals several critical failure modes: infinite conversational loops, state corruption, and runaway token costs.\n\n### The Problem of Runaway Agent Loops\n\nWhen agents are left to plan dynamically, a small misunderstanding can lead them to ask each other the same question infinitely. \n\n```python\n# Avoid unconstrained loops like this:\nwhile task_not_done:\n    agent_a.respond_to(agent_b)\n    agent_b.respond_to(agent_a)\n```\n\nTo prevent this, you **must** introduce an external orchestrator or a deterministic state-machine (like a Directed Acyclic Graph) that sets a maximum step counter and terminates the session with an elegant fallback response if the goal isn't met.\n\n### Practical Engineering Guardrails\n\n1. **Deterministic DAG Routing**: Pre-define the flow of control where possible. Let the LLM select the parameters, but let the system control the next agent to invoke.\n2. **Strict Timeout/Token Ceiling**: Every session should enforce a hard cap on token consumption and elapsed time.\n3. **Structured Schemas**: Enforce pydantic output formats for every sub-agent, preventing broken parsing mid-workflow.\n\n### Conclusion\n\nMulti-agent collaboration is highly powerful when wrapped in robust system-level boundaries. Always treat LLM output as untrusted and wrap it in rigid, traditional validation layers."
     },
     {
@@ -156,7 +234,11 @@
       "date": "April 05, 2026",
       "summary": "Deploying deep learning models to commercial CCTV networks or microcontrollers requires serious model compression. Learn how to apply quantization and pruning without sacrificing safety critical accuracy.",
       "coverUrl": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=600&auto=format&fit=crop",
-      "tags": ["PyTorch", "Model Compression", "Edge AI"],
+      "tags": [
+        "PyTorch",
+        "Model Compression",
+        "Edge AI"
+      ],
       "content": "### The Edge Constraint\n\nIn modern industrial safety, we cannot afford to send high-definition video streams to the cloud. Network latency is too high, bandwidth is expensive, and data privacy is paramount. Model execution must happen on-site, often on low-power ARM-based edge units. Under these constraints, standard PyTorch models (typically 100MB+ of FP32 weights) will exhaust system memory or run at a sluggish 1-2 frames per second.\n\n### Model Quantization\n\nQuantization replaces 32-bit floating-point weights (FP32) with 8-bit integers (INT8). This immediately reduces memory usage by 75% and speeds up matrix multiplications on modern edge chipsets.\n\n```python\nimport torch\n# Post-Training Static Quantization example\nmodel = MySafetyModel()\nmodel.eval()\nmodel.qconfig = torch.ao.quantization.get_default_qconfig('fbgemm')\nprepared_model = torch.ao.quantization.prepare(model, inplace=False)\n# Calibrate with representative data\n# ...\nquantized_model = torch.ao.quantization.convert(prepared_model, inplace=False)\n```\n\n### Structural Pruning\n\nPruning removes non-essential connections within the neural network layers. By identifying and zeroing out weights close to zero, and consolidating the sparse matrix, we can strip away up to 40% of the model parameters with less than 1% drop in accuracy.\n\n### Conclusion\n\nCompressing models for the edge is an art of compromise. Through methodical quantization and pruning, we can make deep learning highly accessible and run real-time safety pipelines on standard hardware."
     }
   ],
@@ -182,9 +264,27 @@
     ]
   },
   "certificates": [
-    { "id": "cert-1", "name": "Deep Learning Specialization", "issuer": "DeepLearning.AI", "date": "2024", "url": "#" },
-    { "id": "cert-2", "name": "TensorFlow Developer Professional Certificate", "issuer": "Google", "date": "2023", "url": "#" },
-    { "id": "cert-3", "name": "FastAPI Masterclass & Distributed Systems", "issuer": "Udemy", "date": "2024", "url": "#" }
+    {
+      "id": "cert-1",
+      "name": "Deep Learning Specialization",
+      "issuer": "DeepLearning.AI",
+      "date": "2024",
+      "url": "#"
+    },
+    {
+      "id": "cert-2",
+      "name": "TensorFlow Developer Professional Certificate",
+      "issuer": "Google",
+      "date": "2023",
+      "url": "#"
+    },
+    {
+      "id": "cert-3",
+      "name": "FastAPI Masterclass & Distributed Systems",
+      "issuer": "Udemy",
+      "date": "2024",
+      "url": "#"
+    }
   ],
   "messages": [],
   "settings": {
@@ -194,11 +294,11 @@
       "keywords": "Mohamed Tarek, AI Engineer, Automation Engineer, Machine Learning, PyTorch, FastAPI, Backend Architect, Systems Automation"
     },
     "socialLinks": {
-      "linkedin": "https://linkedin.com/in/mohamed-tarek",
-      "github": "https://github.com/mohamed-tarek",
-      "facebook": "https://facebook.com/mohamed-tarek",
-      "whatsapp": "https://wa.me/20123456789",
-      "email": "mohamed.tarek@example.com"
+      "linkedin": "https://www.linkedin.com/in/-mohamed-tarek",
+      "github": "https://github.com/MohamedTarek365",
+      "facebook": "https://www.facebook.com/Mohamed.Tarek.5431",
+      "whatsapp": "https://wa.me/01147278886",
+      "email": "moahmedtarq14486@gmial.com"
     }
   }
 }

@@ -6,7 +6,6 @@ import {
   Save,
   Trash2,
   Plus,
-  RefreshCw,
   Mail,
   Edit3,
   Globe,
@@ -14,10 +13,8 @@ import {
   Link2,
   FileText,
   Bookmark,
-  TrendingUp,
   Layout,
   CheckCircle,
-  Clock
 } from "lucide-react";
 
 interface AdminPanelProps {
@@ -80,7 +77,7 @@ export default function AdminPanel({ db, setDb, triggerReload }: AdminPanelProps
   // Attempt auto login
   useEffect(() => {
     const savedToken = localStorage.getItem("admin_tarek_token");
-    if (savedToken && savedToken === "mohamed_secret_2026") {
+    if (savedToken && savedToken === "process.env.vite_ADMIN_PASSWORD") {
       setIsAuthenticated(true);
       setToken(savedToken);
     }
@@ -283,9 +280,7 @@ export default function AdminPanel({ db, setDb, triggerReload }: AdminPanelProps
             </button>
           </form>
 
-          <p className="text-[10px] text-center text-slate-400 font-mono leading-relaxed">
-            Hint: The developer platform secret is: mohamed_secret_2026
-          </p>
+         
         </div>
       </section>
     );
